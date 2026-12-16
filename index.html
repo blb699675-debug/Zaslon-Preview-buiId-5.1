@@ -906,20 +906,41 @@ try{resize();var boot=genMap(11,'plains','L');map={t:boot.t,seed:11,biome:'plain
 G={m:{name:'ШТАБ',biome:'plains',dep:boot.dep,edep:boot.edep,port:boot.port,eport:boot.eport,spawns:boot.spawns,time:0},mode:'hold',diff:CFG.diff,run:false,pau:false,end:false,time:0,speed:1,kp:START_KP,sp:0,earned:0,spent:0,rate:1,tkt:{p:250,e:250},tur:[],wire:[],blT:12,pts:[],cd:{art:0,uav:0,smoke:0,shahed:0,air:0},uav:{p:-9,px:0,py:0,pr:520,e:-9,ex:0,ey:0,er:520},zombie:false,invRole:null,prep:0,combatStart:null,prepSpawn:null,pspawnArm:false,assT:60,assN:0,waves:0,wave:0,waveT:10,waveLeft:0,waveClear:false,spawnT:0,resN:0,resT:60,resSeq:0,gc:4,stats:{ki:0,kv:0,loss:0},hint:{},dc:1,winAt:null,built:0,visT:0,fireT:.5,aim:null,am:null,bmode:null,keys:{},obj:{txt:'',p:0,n:1},fromEd:false,ai:{kp:START_KP,sp:0,decks:['mech','arm'],think:9,groups:[],gid:1,spent:0,bi:0,cy:0,buyPtr:0,spend:true,rT:0,r0:null,r2:null,cd:{art:45,uav:50,smoke:0,fpv:0,shahed:70,air:80,drop:20},mark:null,lastSeen:[]}};
 buildModes();buildBuy();renderHQ();requestAnimationFrame(frame);window.__ZOK=1;}catch(e){SE('СТАРТ: '+e.message)}
 </script></body><script>
-/* MOBILE + HARD PATCH v1 — вставить перед </body> */
+/* MOBILE + HARD PATCH v2 — вставить перед </body> */
 (function(){
 var D=window.DIFF;
 if(D){
- D.nov.hp=1.15;D.nov.dmg=1.05;D.nov.think=3;D.nov.ab=.9;D.nov.waveMul=1.2;D.nov.maxGr=4;D.nov.startKp=1.2;D.nov.inc=1.2;D.nov.pt=.6;D.nov.zsp=1.1;
- D.vet.hp=1.6;D.vet.dmg=1.5;D.vet.acc=1.15;D.vet.think=.7;D.vet.ab=.25;D.vet.waveMul=2.2;D.vet.maxGr=8;D.vet.startKp=1.6;D.vet.inc=.9;D.vet.pt=.45;D.vet.zsp=1.3;
- D.elite.hp=2.1;D.elite.dmg=1.9;D.elite.acc=1.3;D.elite.think=.4;D.elite.ab=.15;D.elite.waveMul=3;D.elite.maxGr=12;D.elite.startKp=2.2;D.elite.inc=.75;D.elite.pt=.35;D.elite.zsp=1.5;
+ D.nov.hp=1.25;D.nov.dmg=1.15;D.nov.think=2.6;D.nov.ab=.8;D.nov.waveMul=1.4;D.nov.maxGr=5;D.nov.startKp=1.35;D.nov.inc=1.1;D.nov.pt=.55;D.nov.zsp=1.2;
+ D.vet.hp=1.8;D.vet.dmg=1.7;D.vet.acc=1.2;D.vet.think=.55;D.vet.ab=.2;D.vet.waveMul=2.6;D.vet.maxGr=9;D.vet.startKp=1.8;D.vet.inc=.8;D.vet.pt=.4;D.vet.zsp=1.4;
+ D.elite.hp=2.4;D.elite.dmg=2.15;D.elite.acc=1.4;D.elite.think=.32;D.elite.ab=.12;D.elite.waveMul=3.4;D.elite.maxGr=14;D.elite.startKp=2.6;D.elite.inc=.65;D.elite.pt=.3;D.elite.zsp=1.7;
 }
-window.BOUNTY_INF=4;window.BOUNTY_VEH=12;window.SP_KILL_INF=1;window.SP_KILL_VEH=3;window.SP_CAP=12;
-setInterval(function(){var G=window.G;if(G&&G.run&&!G.pau&&!G.end&&G.ai){var d=window.CFG.diff;G.ai.kp+=(d==='elite'?22:d==='vet'?14:8);G.ai.sp+=(d==='elite'?3:d==='vet'?2:1);}},1000);
+window.BOUNTY_INF=3;window.BOUNTY_VEH=10;window.SP_KILL_INF=1;window.SP_KILL_VEH=2;window.SP_CAP=10;
+setInterval(function(){var G=window.G;if(G&&G.run&&!G.pau&&!G.end&&G.ai){var d=window.CFG.diff;G.ai.kp+=(d==='elite'?30:d==='vet'?18:11);G.ai.sp+=(d==='elite'?4:d==='vet'?3:2);}},1000);
 var st=document.createElement('style');st.textContent=
-'@media(max-width:900px){#top{height:auto;flex-wrap:wrap;gap:4px;padding:4px}.op{min-width:80px}#opN{font-size:11px;max-width:100px}.chips{order:5;width:100%;flex:none}'+
-'#cmd{height:214px;grid-template-columns:1fr 1fr;grid-template-rows:96px 1fr;gap:4px;padding:4px}#mm{width:120px;height:76px;margin:6px auto 0}'+
-'.mb{height:30px;font-size:10px}.bc{width:58px}.bc .bn{font-size:6px}#hint{bottom:218px;font-size:10px;white-space:normal;max-width:92vw}#log{bottom:252px;max-width:58vw}#objs{max-width:58vw}.ob{font-size:10px}}'+
+'@media(max-width:900px){'+
+'#top{height:auto;flex-wrap:wrap;gap:4px;padding:4px}.op{min-width:80px}#opN{font-size:11px;max-width:100px}#opS{font-size:8px}.chips{order:5;width:100%;flex:none}.chip{height:30px;font-size:9px;padding:0 7px}.chip .L{width:16px;height:16px;font-size:9px}'+
+'.kp{height:30px;padding:0 7px}#kpV,#spV{font-size:14px;min-width:30px}.kp small{font-size:7px}#inc,#spInc{font-size:7px}.tb{height:30px;min-width:30px;font-size:10px;padding:0 7px}'+
+'#cmd{height:200px;grid-template-columns:1fr 1fr;grid-template-rows:88px 1fr;gap:4px;padding:4px}#mm{width:110px;height:68px;margin:5px auto 0}.pt{font-size:6.5px}'+
+'.mb{height:28px;font-size:9.5px;padding:0 6px}.mb .k{font-size:7px}.mb .sp{font-size:7px}'+
+'.bc{width:54px;padding:3px 2px}.bc canvas{width:38px;height:19px}.bc .bn{font-size:5.5px;height:12px}.bc .bp{font-size:9px}.bc .key{font-size:6.5px}.bc .pd{font-size:8px}'+
+'.sc{width:56px}.sc canvas{width:34px;height:17px}.sc .nm{font-size:6px}.sc .cn{font-size:9px}'+
+'#hint{bottom:204px;font-size:9.5px;padding:4px 10px;white-space:normal;max-width:92vw;line-height:1.3}'+
+'#log{bottom:236px;max-width:56vw}.lg{font-size:9.5px;padding:4px 7px}.lg .t{font-size:8px}'+
+'#objs{max-width:56vw;top:54px}.ob{font-size:9.5px;padding:4px 8px}'+
+'#banT{font-size:20px;padding:5px 18px}#banS{font-size:9px}'+
+'}'+
+'@media(max-width:480px){'+
+'#top{gap:3px;padding:3px}.op{min-width:64px}#opN{font-size:10px;max-width:84px}.chip{height:26px;font-size:8px;padding:0 5px;gap:3px}.chip .L{width:14px;height:14px;font-size:8px}'+
+'.kp{height:26px;padding:0 5px;gap:4px}#kpV,#spV{font-size:12px;min-width:24px}.kp small{font-size:6px}.tb{height:26px;min-width:26px;font-size:9px;padding:0 5px}'+
+'#cmd{height:176px;grid-template-rows:74px 1fr;gap:3px;padding:3px}#mm{width:92px;height:56px;margin:4px auto 0}'+
+'.mb{height:25px;font-size:8.5px;padding:0 5px;gap:3px}.mb .k{font-size:6.5px;padding:0 2px}'+
+'.bc{width:48px}.bc canvas{width:34px;height:17px}.bc .bn{font-size:5px;height:11px}.bc .bp{font-size:8.5px}'+
+'.sc{width:50px}.sc canvas{width:30px;height:15px}.sc .nm{font-size:5.5px}'+
+'#hint{bottom:180px;font-size:8.5px;padding:3px 8px}#log{bottom:210px;max-width:62vw}.lg{font-size:8.5px;padding:3px 6px}#objs{max-width:62vw}.ob{font-size:8.5px;padding:3px 7px}'+
+'#banT{font-size:16px;padding:4px 12px;letter-spacing:2px}#banS{font-size:8px}'+
+'#mbtn button{width:40px;height:40px;font-size:9px;border-radius:8px}#mab button{width:36px;height:36px;font-size:8px;border-radius:7px}'+
+'#mbtn{gap:5px;right:4px}#mab{gap:5px;left:4px}'+
+'}'+
 '#mbtn{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:30;display:none;flex-direction:column;gap:6px}#mbtn.on{display:flex}'+
 '#mbtn button{width:46px;height:46px;border-radius:10px;border:1px solid #4d6130;background:#141d0cd9;color:#e9e5d2;font-size:10px;font-weight:700;touch-action:manipulation}'+
 '#mab{position:fixed;left:6px;top:50%;transform:translateY(-50%);z-index:30;display:none;flex-direction:column;gap:6px}#mab.on{display:flex}'+
@@ -944,7 +965,7 @@ btn(A,'ДЫМ',function(){aimMode('smoke')});
 btn(A,'ШАХЕД',function(){aimMode('shahed')});
 btn(A,'АВИА',function(){aimMode('air')});
 if(coarse){B.classList.add('on');A.classList.add('on')}
-function fit(){if(innerWidth<900){cmdH=214;cy0=(50+(innerHeight-cmdH))/2}}
+function fit(){if(innerWidth<=480){cmdH=176}else if(innerWidth<900){cmdH=200}else{cmdH=140}cy0=(50+(innerHeight-cmdH))/2}
 addEventListener('resize',fit);fit();
 })();
 </script>
