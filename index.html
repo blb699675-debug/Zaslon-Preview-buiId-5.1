@@ -906,3 +906,46 @@ try{resize();var boot=genMap(11,'plains','L');map={t:boot.t,seed:11,biome:'plain
 G={m:{name:'ШТАБ',biome:'plains',dep:boot.dep,edep:boot.edep,port:boot.port,eport:boot.eport,spawns:boot.spawns,time:0},mode:'hold',diff:CFG.diff,run:false,pau:false,end:false,time:0,speed:1,kp:START_KP,sp:0,earned:0,spent:0,rate:1,tkt:{p:250,e:250},tur:[],wire:[],blT:12,pts:[],cd:{art:0,uav:0,smoke:0,shahed:0,air:0},uav:{p:-9,px:0,py:0,pr:520,e:-9,ex:0,ey:0,er:520},zombie:false,invRole:null,prep:0,combatStart:null,prepSpawn:null,pspawnArm:false,assT:60,assN:0,waves:0,wave:0,waveT:10,waveLeft:0,waveClear:false,spawnT:0,resN:0,resT:60,resSeq:0,gc:4,stats:{ki:0,kv:0,loss:0},hint:{},dc:1,winAt:null,built:0,visT:0,fireT:.5,aim:null,am:null,bmode:null,keys:{},obj:{txt:'',p:0,n:1},fromEd:false,ai:{kp:START_KP,sp:0,decks:['mech','arm'],think:9,groups:[],gid:1,spent:0,bi:0,cy:0,buyPtr:0,spend:true,rT:0,r0:null,r2:null,cd:{art:45,uav:50,smoke:0,fpv:0,shahed:70,air:80,drop:20},mark:null,lastSeen:[]}};
 buildModes();buildBuy();renderHQ();requestAnimationFrame(frame);window.__ZOK=1;}catch(e){SE('СТАРТ: '+e.message)}
 </script></body></html>
+<script>
+/* MOBILE + HARD PATCH v1 — вставить перед </body> */
+(function(){
+var D=window.DIFF;
+if(D){
+ D.nov.hp=1.15;D.nov.dmg=1.05;D.nov.think=3;D.nov.ab=.9;D.nov.waveMul=1.2;D.nov.maxGr=4;D.nov.startKp=1.2;D.nov.inc=1.2;D.nov.pt=.6;D.nov.zsp=1.1;
+ D.vet.hp=1.6;D.vet.dmg=1.5;D.vet.acc=1.15;D.vet.think=.7;D.vet.ab=.25;D.vet.waveMul=2.2;D.vet.maxGr=8;D.vet.startKp=1.6;D.vet.inc=.9;D.vet.pt=.45;D.vet.zsp=1.3;
+ D.elite.hp=2.1;D.elite.dmg=1.9;D.elite.acc=1.3;D.elite.think=.4;D.elite.ab=.15;D.elite.waveMul=3;D.elite.maxGr=12;D.elite.startKp=2.2;D.elite.inc=.75;D.elite.pt=.35;D.elite.zsp=1.5;
+}
+window.BOUNTY_INF=4;window.BOUNTY_VEH=12;window.SP_KILL_INF=1;window.SP_KILL_VEH=3;window.SP_CAP=12;
+setInterval(function(){var G=window.G;if(G&&G.run&&!G.pau&&!G.end&&G.ai){var d=window.CFG.diff;G.ai.kp+=(d==='elite'?22:d==='vet'?14:8);G.ai.sp+=(d==='elite'?3:d==='vet'?2:1);}},1000);
+var st=document.createElement('style');st.textContent=
+'@media(max-width:900px){#top{height:auto;flex-wrap:wrap;gap:4px;padding:4px}.op{min-width:80px}#opN{font-size:11px;max-width:100px}.chips{order:5;width:100%;flex:none}'+
+'#cmd{height:214px;grid-template-columns:1fr 1fr;grid-template-rows:96px 1fr;gap:4px;padding:4px}#mm{width:120px;height:76px;margin:6px auto 0}'+
+'.mb{height:30px;font-size:10px}.bc{width:58px}.bc .bn{font-size:6px}#hint{bottom:218px;font-size:10px;white-space:normal;max-width:92vw}#log{bottom:252px;max-width:58vw}#objs{max-width:58vw}.ob{font-size:10px}}'+
+'#mbtn{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:30;display:none;flex-direction:column;gap:6px}#mbtn.on{display:flex}'+
+'#mbtn button{width:46px;height:46px;border-radius:10px;border:1px solid #4d6130;background:#141d0cd9;color:#e9e5d2;font-size:10px;font-weight:700;touch-action:manipulation}'+
+'#mab{position:fixed;left:6px;top:50%;transform:translateY(-50%);z-index:30;display:none;flex-direction:column;gap:6px}#mab.on{display:flex}'+
+'#mab button{width:40px;height:40px;border-radius:9px;border:1px solid #1f5560;background:#12202cd9;color:#2ee6c8;font-size:9px;font-weight:700;touch-action:manipulation}';
+document.head.appendChild(st);
+function mk(id){var d=document.createElement('div');d.id=id;document.body.appendChild(d);return d}
+var coarse=('ontouchstart' in window)||(navigator.maxTouchPoints>0);
+var B=mk('mbtn'),A=mk('mab');
+function btn(par,txt,fn){var b=document.createElement('button');b.textContent=txt;b.addEventListener('click',function(e){e.preventDefault();fn();});par.appendChild(b);return b}
+btn(B,'ВСЕ',function(){selAll()});
+btn(B,'СТОП',function(){stopAll()});
+btn(B,'ОТХОД',function(){retreatSel()});
+btn(B,'ДЕСАНТ',function(){unload()});
+btn(B,'ПОСТР',function(){buildMode()});
+btn(B,'А-ДВИЖ',function(){if(selU().length){G.am=G.am?null:'am';G.aim=null;G.bmode=null;hud();}});
+btn(B,'Z+',function(){cam.z=cl(cam.z*1.25,.15,2.2)});
+btn(B,'Z-',function(){cam.z=cl(cam.z/1.25,.15,2.2)});
+btn(B,'ПАУЗА',function(){pause()});
+btn(A,'АРТА',function(){aimMode('art')});
+btn(A,'БПЛА',function(){aimMode('uav')});
+btn(A,'ДЫМ',function(){aimMode('smoke')});
+btn(A,'ШАХЕД',function(){aimMode('shahed')});
+btn(A,'АВИА',function(){aimMode('air')});
+if(coarse){B.classList.add('on');A.classList.add('on')}
+function fit(){if(innerWidth<900){cmdH=214;cy0=(50+(innerHeight-cmdH))/2}}
+addEventListener('resize',fit);fit();
+})();
+</script>
