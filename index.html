@@ -905,8 +905,7 @@ panKeys(dt);render(now/1000);ui+=dt;if(ui>.1){ui=0;hud();mini()}}
 try{resize();var boot=genMap(11,'plains','L');map={t:boot.t,seed:11,biome:'plains'};BHP=new Map();FIRE=new Map();pfInit();bake();
 G={m:{name:'ШТАБ',biome:'plains',dep:boot.dep,edep:boot.edep,port:boot.port,eport:boot.eport,spawns:boot.spawns,time:0},mode:'hold',diff:CFG.diff,run:false,pau:false,end:false,time:0,speed:1,kp:START_KP,sp:0,earned:0,spent:0,rate:1,tkt:{p:250,e:250},tur:[],wire:[],blT:12,pts:[],cd:{art:0,uav:0,smoke:0,shahed:0,air:0},uav:{p:-9,px:0,py:0,pr:520,e:-9,ex:0,ey:0,er:520},zombie:false,invRole:null,prep:0,combatStart:null,prepSpawn:null,pspawnArm:false,assT:60,assN:0,waves:0,wave:0,waveT:10,waveLeft:0,waveClear:false,spawnT:0,resN:0,resT:60,resSeq:0,gc:4,stats:{ki:0,kv:0,loss:0},hint:{},dc:1,winAt:null,built:0,visT:0,fireT:.5,aim:null,am:null,bmode:null,keys:{},obj:{txt:'',p:0,n:1},fromEd:false,ai:{kp:START_KP,sp:0,decks:['mech','arm'],think:9,groups:[],gid:1,spent:0,bi:0,cy:0,buyPtr:0,spend:true,rT:0,r0:null,r2:null,cd:{art:45,uav:50,smoke:0,fpv:0,shahed:70,air:80,drop:20},mark:null,lastSeen:[]}};
 buildModes();buildBuy();renderHQ();requestAnimationFrame(frame);window.__ZOK=1;}catch(e){SE('СТАРТ: '+e.message)}
-</script></body></html>
-<script>
+</script></body><script>
 /* MOBILE + HARD PATCH v1 — вставить перед </body> */
 (function(){
 var D=window.DIFF;
@@ -949,3 +948,4 @@ function fit(){if(innerWidth<900){cmdH=214;cy0=(50+(innerHeight-cmdH))/2}}
 addEventListener('resize',fit);fit();
 })();
 </script>
+</html>
