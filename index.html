@@ -906,7 +906,7 @@ try{resize();var boot=genMap(11,'plains','L');map={t:boot.t,seed:11,biome:'plain
 G={m:{name:'ШТАБ',biome:'plains',dep:boot.dep,edep:boot.edep,port:boot.port,eport:boot.eport,spawns:boot.spawns,time:0},mode:'hold',diff:CFG.diff,run:false,pau:false,end:false,time:0,speed:1,kp:START_KP,sp:0,earned:0,spent:0,rate:1,tkt:{p:250,e:250},tur:[],wire:[],blT:12,pts:[],cd:{art:0,uav:0,smoke:0,shahed:0,air:0},uav:{p:-9,px:0,py:0,pr:520,e:-9,ex:0,ey:0,er:520},zombie:false,invRole:null,prep:0,combatStart:null,prepSpawn:null,pspawnArm:false,assT:60,assN:0,waves:0,wave:0,waveT:10,waveLeft:0,waveClear:false,spawnT:0,resN:0,resT:60,resSeq:0,gc:4,stats:{ki:0,kv:0,loss:0},hint:{},dc:1,winAt:null,built:0,visT:0,fireT:.5,aim:null,am:null,bmode:null,keys:{},obj:{txt:'',p:0,n:1},fromEd:false,ai:{kp:START_KP,sp:0,decks:['mech','arm'],think:9,groups:[],gid:1,spent:0,bi:0,cy:0,buyPtr:0,spend:true,rT:0,r0:null,r2:null,cd:{art:45,uav:50,smoke:0,fpv:0,shahed:70,air:80,drop:20},mark:null,lastSeen:[]}};
 buildModes();buildBuy();renderHQ();requestAnimationFrame(frame);window.__ZOK=1;}catch(e){SE('СТАРТ: '+e.message)}
 </script></body><script>
-/* UNIFIED PATCH v4: harder AI (fair economy) + real mobile UI/controls. Вставить перед </body>, удалив v1-v3 */
+/* UNIFIED PATCH v5: hard AI (fair SP/OK) + full mobile HUD. Вставить перед </body>, удалив v1-v4 */
 (function(){
 var D=window.DIFF;
 if(D){
@@ -914,9 +914,9 @@ if(D){
  D.vet.hp=1.75;D.vet.dmg=1.65;D.vet.acc=1.2;D.vet.think=.5;D.vet.ab=.2;D.vet.waveMul=2.4;D.vet.maxGr=9;D.vet.zsp=1.4;D.vet.startKp=1.5;
  D.elite.hp=2.3;D.elite.dmg=2.1;D.elite.acc=1.35;D.elite.think=.3;D.elite.ab=.12;D.elite.waveMul=3.2;D.elite.maxGr=13;D.elite.zsp=1.65;D.elite.startKp=2;
 }
-/* НИКАКИХ интервалов-читов: СП бота = только убийства/захваты, ОК = общая формула дохода (как у игрока) */
 var st=document.createElement('style');st.textContent=
 'html,body{-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}'+
+'#buyRow,#modes{-webkit-overflow-scrolling:touch;scrollbar-width:none}#buyRow::-webkit-scrollbar,#modes::-webkit-scrollbar{display:none}'+
 '@media(max-width:900px){'+
 '#top{height:44px;flex-wrap:nowrap;gap:3px;padding:3px 4px;overflow:hidden}'+
 '.op{min-width:0;flex:0 0 auto}#opN{font-size:10px;max-width:70px}#opS{display:none}'+
@@ -924,15 +924,17 @@ var st=document.createElement('style');st.textContent=
 '#wv{font-size:9px;padding:2px 5px}#clk{font-size:9px}'+
 '.kp{height:26px;padding:0 6px;gap:3px}#kpV,#spV{font-size:13px;min-width:22px}.kp small{font-size:6px}#inc,#spInc{font-size:6px}'+
 '.tb{height:26px;min-width:26px;font-size:9px;padding:0 5px}'+
-'#objs{top:48px;max-width:52vw}.ob{font-size:8.5px;padding:3px 6px}'+
-'#log{bottom:150px;max-width:52vw}.lg{font-size:8.5px;padding:3px 6px}.lg .t{font-size:7px}'+
-'#hint{bottom:124px;font-size:8.5px;padding:3px 8px;white-space:normal;line-height:1.25;max-width:94vw}'+
-'#cmd{display:flex;flex-direction:column;height:120px;gap:3px;padding:3px}'+
-'#cmd .pn:nth-child(1),#cmd .pn:nth-child(2){display:none}'+
+'#objs{top:48px;max-width:50vw}.ob{font-size:8.5px;padding:3px 6px}'+
+'#log{bottom:146px;max-width:50vw}.lg{font-size:8.5px;padding:3px 6px}.lg .t{font-size:7px}'+
+'#hint{bottom:122px;font-size:8.5px;padding:3px 8px;white-space:normal;line-height:1.25;max-width:94vw}'+
+'#cmd{display:flex;flex-direction:column;height:118px;gap:3px;padding:3px}'+
+'#cmd .pn:nth-child(1){position:fixed;right:4px;top:48px;width:118px;height:88px;background:#0e140bd8;border:1px solid #33421f;z-index:25;padding:2px;display:block}'+
+'#mm{width:112px;height:80px;margin:1px auto 0}'+
+'#cmd .pn:nth-child(2){display:none}'+
 '#buyRow{padding-top:2px;gap:4px}'+
-'.bc{width:60px;height:58px;flex:none}.bc canvas{width:44px;height:22px}.bc .bn{font-size:6px;height:10px}.bc .bp{font-size:10px}.bc .key{display:none}.bc .pd{font-size:8px}'+
+'.bc{width:58px;height:54px;flex:none}.bc canvas{width:42px;height:21px}.bc .bn{font-size:6px;height:10px}.bc .bp{font-size:10px}.bc .key{display:none}.bc .pd{font-size:8px}'+
 '#modes{padding-top:2px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}'+
-'.mb{height:30px;flex:none;font-size:9px}.mb .k{font-size:7px}.mb .sp{font-size:7px}'+
+'.mb{height:28px;flex:none;font-size:9px}.mb .k{font-size:7px}.mb .sp{font-size:7px}'+
 '#banT{font-size:18px;padding:4px 14px}#banS{font-size:8.5px}'+
 '}'+
 '@media(max-width:480px){'+
@@ -940,20 +942,21 @@ var st=document.createElement('style');st.textContent=
 '.chip{height:22px;font-size:7px;padding:0 4px}.chip .L{width:12px;height:12px;font-size:7px}'+
 '.kp{height:22px;padding:0 4px}#kpV,#spV{font-size:11px;min-width:18px}.kp small{font-size:5.5px}'+
 '.tb{height:22px;min-width:22px;font-size:8px;padding:0 4px}'+
-'#objs{top:42px;max-width:62vw}.ob{font-size:8px;padding:2px 5px}'+
-'#log{bottom:132px;max-width:62vw}.lg{font-size:8px;padding:2px 5px}'+
-'#hint{bottom:108px;font-size:8px;padding:2px 6px}'+
-'#cmd{height:104px}'+
-'.bc{width:52px;height:50px}.bc canvas{width:38px;height:19px}.bc .bn{font-size:5px;height:9px}.bc .bp{font-size:9px}'+
-'.mb{height:26px;font-size:8px}'+
+'#objs{top:42px;max-width:60vw}.ob{font-size:8px;padding:2px 5px}'+
+'#log{bottom:128px;max-width:60vw}.lg{font-size:8px;padding:2px 5px}'+
+'#hint{bottom:106px;font-size:8px;padding:2px 6px}'+
+'#cmd{height:100px}'+
+'#cmd .pn:nth-child(1){width:92px;height:68px;top:42px;right:3px}#mm{width:86px;height:60px}'+
+'.bc{width:50px;height:46px}.bc canvas{width:36px;height:18px}.bc .bn{font-size:5px;height:9px}.bc .bp{font-size:9px}'+
+'.mb{height:24px;font-size:8px}'+
 '#banT{font-size:15px;padding:3px 10px;letter-spacing:2px}#banS{font-size:7.5px}'+
 '}'+
-'#mbtn{position:fixed;right:4px;bottom:126px;top:auto;transform:none;z-index:30;display:none;flex-direction:column;gap:5px}'+
-'#mab{position:fixed;left:4px;bottom:126px;top:auto;transform:none;z-index:30;display:none;flex-direction:column;gap:5px}'+
-'#mbtn.on,#mab.on{display:flex}'+
-'#mbtn button{width:38px;height:38px;border-radius:8px;border:1px solid #4d6130;background:#141d0ce0;color:#e9e5d2;font-size:8px;font-weight:700}'+
-'#mab button{width:34px;height:34px;border-radius:7px;border:1px solid #1f5560;background:#12202ce0;color:#2ee6c8;font-size:7.5px;font-weight:700}'+
-'@media(max-width:480px){#mbtn{bottom:110px}#mab{bottom:110px}#mbtn button{width:34px;height:34px;font-size:7px}#mab button{width:30px;height:30px;font-size:7px}}';
+'#mbtn{position:fixed;right:4px;bottom:124px;z-index:30;display:none;grid-template-columns:repeat(2,40px);gap:4px}'+
+'#mab{position:fixed;left:4px;bottom:124px;z-index:30;display:none;grid-template-columns:repeat(2,36px);gap:4px}'+
+'#mbtn.on,#mab.on{display:grid}'+
+'#mbtn button{width:40px;height:40px;border-radius:8px;border:1px solid #4d6130;background:#141d0ce0;color:#e9e5d2;font-size:7.5px;font-weight:700}'+
+'#mab button{width:36px;height:36px;border-radius:7px;border:1px solid #1f5560;background:#12202ce0;color:#2ee6c8;font-size:7px;font-weight:700}'+
+'@media(max-width:480px){#mbtn{bottom:106px;grid-template-columns:repeat(2,34px)}#mab{bottom:106px;grid-template-columns:repeat(2,30px)}#mbtn button{width:34px;height:34px;font-size:7px}#mab button{width:30px;height:30px;font-size:6.5px}}';
 document.head.appendChild(st);
 function mk(id){var d=document.createElement('div');d.id=id;document.body.appendChild(d);return d}
 var B=mk('mbtn'),A=mk('mab');
@@ -964,16 +967,15 @@ btn(B,'ОТХОД',function(){retreatSel()});
 btn(B,'ДЕСАНТ',function(){unload()});
 btn(B,'ПОСТР',function(){buildMode()});
 btn(B,'А-ДВ',function(){if(selU().length){G.am=G.am?null:'am';G.aim=null;G.bmode=null;hud();}});
-btn(B,'Z+',function(){cam.z=cl(cam.z*1.25,.15,2.2)});
-btn(B,'Z-',function(){cam.z=cl(cam.z/1.25,.15,2.2)});
-btn(B,'II',function(){pause()});
 btn(A,'АРТА',function(){aimMode('art')});
 btn(A,'БПЛА',function(){aimMode('uav')});
 btn(A,'ДЫМ',function(){aimMode('smoke')});
 btn(A,'ШАХ',function(){aimMode('shahed')});
 btn(A,'АВИА',function(){aimMode('air')});
+btn(A,'FPV',function(){launchFPV()});
+btn(A,'СНАБ',function(){supplyPulse()});
 function showPads(){var on=('ontouchstart' in window)||(navigator.maxTouchPoints>0)||innerWidth<=900;B.classList.toggle('on',on);A.classList.toggle('on',on)}
-function fit(){var w=innerWidth;cmdH=w<=480?104:w<=900?120:140;var topH=w<=480?38:w<=900?44:50;cy0=(topH+(innerHeight-cmdH))/2;showPads()}
+function fit(){var w=innerWidth;cmdH=w<=480?100:w<=900?118:140;var topH=w<=480?38:w<=900?44:50;cy0=(topH+(innerHeight-cmdH))/2;showPads()}
 addEventListener('resize',fit);addEventListener('orientationchange',fit);fit();
 })();
 </script>
